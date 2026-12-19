@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maroons Boutique & Novelty Shop | UP Diliman</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        MAROONS BOUTIQUE
+        <span>Official Licensed UP Merchandise • Est. 1989</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#order-form">Order / Inquiry</a></li>
+          <li><a href="#visit">Store Info</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">First Official Licensed UP Retailer Since 1989</div>
+    <h1>Wear the UP Pride!</h1>
+    <p>
+      Authentic UP Diliman apparel, handwoven Baybayin Sablay, UPIS uniforms, jackets, and campus souvenirs right inside UP Diliman.
+    </p>
+    <a href="#order-form" class="btn btn-gold">Reserve an Item / Bulk Inquiry</a>
+  </section>
+
+  <!-- Products Section with Search Input -->
+  <section id="products" class="container">
+    <div class="section-title">
+      <h2>Featured UP Merchandise</h2>
+      <p>Search our popular campus items available in-store and for pickup</p>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="productSearch" placeholder="Search Sablay, Jacket, Lanyard, PE Shirt..." onkeyup="filterProducts()" />
+    </div>
+
+    <div class="grid" id="productGrid">
+      <div class="card" data-name="Handwoven Baybayin Sablay">
+        <div>
+          <div class="card-tag">Academic Costume</div>
+          <h3>Handwoven UP Sablay</h3>
+          <p>Official woven Baybayin Sablay. Strictly for UP students, alumni, and faculty only. Bulk & personalized orders accepted.</p>
+        </div>
+        <div>
+          <div class="price">₱2,250</div>
+          <a href="#order-form" class="btn btn-maroon" onclick="selectItem('Handwoven UP Sablay')">Inquire / Reserve</a>
+        </div>
+      </div>
+
+      <div class="card" data-name="UP Bomber Jacket Maroon Black">
+        <div>
+          <div class="card-tag">Apparel</div>
+          <h3>UP Bomber Jacket</h3>
+          <p>Classic Maroon and Black campus jacket with embroidered UP seal. Available in unisex sizes XS to XXXL.</p>
+        </div>
+        <div>
+          <div class="price">₱1,500</div>
+          <a href="#order-form" class="btn btn-maroon" onclick="selectItem('UP Bomber Jacket')">Inquire / Reserve</a>
+        </div>
+      </div>
+
+      <div class="card" data-name="UP Classic Embossed Shirt">
+        <div>
+          <div class="card-tag">Shirts & Uniforms</div>
+          <h3>UP Classic Embossed Shirt</h3>
+          <p>100% cotton shirt with embossed silk-screen print. Also available: Official UPD PE Uniforms & UPIS Uniforms.</p>
+        </div>
+        <div>
+          <div class="price">₱475 – ₱580</div>
+          <a href="#order-form" class="btn btn-maroon" onclick="selectItem('UP Classic Embossed Shirt')">Inquire / Reserve</a>
+        </div>
+      </div>
+
+      <div class="card" data-name="UP Embroidered Lanyard Pin Souvenir">
+        <div>
+          <div class="card-tag">Accessories & Novelty</div>
+          <h3>Embroidered Lanyard & Pins</h3>
+          <p>UP Diliman & UP Manila embroidered lanyards (with ID case), enamel pins, car badges, umbrellas, and ref magnets.</p>
+        </div>
+        <div>
+          <div class="price">₱85 – ₱195</div>
+          <a href="#order-form" class="btn btn-maroon" onclick="selectItem('Embroidered Lanyard & Pins')">Inquire / Reserve</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Input Forms Section -->
+  <section id="order-form" class="container">
+    <div class="section-title">
+      <h2>Online Reservation & Bulk Order Form</h2>
+      <p>Fill out your details below for in-store pickup or delivery confirmation</p>
+    </div>
+
+    <div class="forms-wrapper">
+      <!-- Form 1: Full Reservation -->
+      <form onsubmit="handleOrderSubmit(event)">
+        <h3 class="form-heading">1. Customer & Item Details</h3>
+
+        <div class="form-group">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" placeholder="Juan Dela Cruz" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone">Mobile Number *</label>
+          <input type="tel" id="custPhone" placeholder="0917 123 4567" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custEmail">Email Address</label>
+          <input type="email" id="custEmail" placeholder="iskolar@up.edu.ph" />
+        </div>
+
+        <div class="form-group">
+          <label>UP Affiliation (Required for Sablay Orders) *</label>
+          <div class="radio-group">
+            <label><input type="radio" name="affiliation" value="Student" required /> UP Student</label>
+            <label><input type="radio" name="affiliation" value="Alumni" /> Alumni</label>
+            <label><input type="radio" name="affiliation" value="Faculty" /> Faculty/Staff</label>
+            <label><input type="radio" name="affiliation" value="Visitor" /> Guest/Visitor</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemSelect">Select Product *</label>
+          <select id="itemSelect" required>
+            <option value="">-- Choose an item --</option>
+            <option value="Handwoven UP Sablay">Handwoven UP Sablay (₱2,250)</option>
+            <option value="UP Bomber Jacket">UP Bomber Jacket (₱1,500)</option>
+            <option value="UP Classic Embossed Shirt">UP Classic Embossed Shirt (₱580)</option>
+            <option value="UPD Official PE Shirt">UPD Official PE Shirt (₱475)</option>
+            <option value="UPIS Official Uniform">UPIS Official Uniform</option>
+            <option value="Embroidered Lanyard & Pins">Embroidered Lanyard & Pins (₱85 - ₱195)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="qty">Quantity *</label>
+          <input type="number" id="qty" min="1" max="500" value="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pickupDate">Preferred Pickup / Delivery Date</label>
+          <input type="date" id="pickupDate" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Size / Custom Embroidery Notes</label>
+          <textarea id="notes" rows="3" placeholder="e.g. Size Large, or custom org name for bulk order..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-maroon">Submit Reservation Inquiry</button>
+        <div id="orderSuccess" class="status-msg"></div>
+      </form>
+
+      <!-- Form 2: Quick Stock Checker -->
+      <form onsubmit="handleStockCheck(event)">
+        <h3 class="form-heading">2. Quick Stock & Size Checker</h3>
+        <p class="form-subtext">
+          Visiting campus soon? Send a quick check to confirm if your size is available at our UP Diliman stall.
+        </p>
+
+        <div class="form-group">
+          <label for="stockItem">Item & Size Needed *</label>
+          <input type="text" id="stockItem" placeholder="e.g. UP Bomber Jacket - Medium" required />
+        </div>
+
+        <div class="form-group">
+          <label for="stockPhone">Your Contact Number *</label>
+          <input type="tel" id="stockPhone" placeholder="0917 000 0000" required />
+        </div>
+
+        <div class="form-group">
+          <label>Fulfillment Method *</label>
+          <div class="radio-group">
+            <label><input type="radio" name="method" value="In-Store Pickup" checked /> In-Store Pickup (UPD)</label>
+            <label><input type="radio" name="method" value="Same-Day Delivery" /> Metro Manila Delivery</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-maroon">Check Availability</button>
+        <div id="stockSuccess" class="status-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Store Info Section -->
+  <section id="visit" class="container">
+    <div class="info-box">
+      <div>
+        <h4>📍 Store Location</h4>
+        <p>Unit 2F-48 East Wing, UP Shopping Center / UP Tennis Court Area, Apacible St., UP Diliman, Quezon City</p>
+      </div>
+      <div>
+        <h4>🕒 Store Hours</h4>
+        <p>Monday – Sunday<br />9:00 AM – 8:00 PM</p>
+      </div>
+      <div>
+        <h4>📞 Direct Contact</h4>
+        <p>Mobile: 0916 280 3014<br />Email: go.maroonsshop@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Maroons Boutique and Novelty Shop - UP Diliman. Sample Website Mockup.
+  </footer>
+
+  <script>
+    function filterProducts() {
+      const query = document.getElementById('productSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('#productGrid .card');
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        const text = card.innerText.toLowerCase();
+        card.style.display = (name.includes(query) || text.includes(query)) ? 'flex' : 'none';
+      });
+    }
+
+    function selectItem(itemName) {
+      document.getElementById('itemSelect').value = itemName;
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const item = document.getElementById('itemSelect').value;
+      const qty = document.getElementById('qty').value;
+      const msg = document.getElementById('orderSuccess');
+      msg.style.display = 'block';
+      msg.textContent = `Salamat, ${name}! Your reservation inquiry for ${qty}x ${item} has been recorded. We will contact you shortly to confirm stock.`;
+    }
+
+    function handleStockCheck(e) {
+      e.preventDefault();
+      const stockItem = document.getElementById('stockItem').value;
+      const msg = document.getElementById('stockSuccess');
+      msg.style.display = 'block';
+      msg.textContent = `Thank you! Your availability request for ${stockItem} has been recorded. We will contact you shortly to confirm stock.`;
+    }
+  </script>
+</body>
+</html>
