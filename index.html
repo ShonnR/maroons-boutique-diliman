@@ -107,36 +107,37 @@
     <div class="forms-wrapper">
       <!-- Form 1: Full Reservation -->
       <form action="https://formspree.io/f/mnpvgndp" method="POST">
+        <input type="hidden" name="_subject" value="New Reservation Inquiry - Maroons Boutique" />
         <h3 class="form-heading">1. Customer & Item Details</h3>
 
         <div class="form-group">
           <label for="custName">Full Name *</label>
-          <input type="text" id="custName" placeholder="Juan Dela Cruz" required />
+          <input type="text" id="custName" name="Full_Name" placeholder="Juan Dela Cruz" required />
         </div>
 
         <div class="form-group">
           <label for="custPhone">Mobile Number *</label>
-          <input type="tel" id="custPhone" placeholder="0917 123 4567" required />
+          <input type="tel" id="custPhone" name="Mobile_Number" placeholder="0917 123 4567" required />
         </div>
 
         <div class="form-group">
           <label for="custEmail">Email Address</label>
-          <input type="email" id="custEmail" placeholder="iskolar@up.edu.ph" />
+          <input type="email" id="custEmail" name="email" placeholder="iskolar@up.edu.ph" />
         </div>
 
         <div class="form-group">
           <label>UP Affiliation (Required for Sablay Orders) *</label>
           <div class="radio-group">
-            <label><input type="radio" name="affiliation" value="Student" required /> UP Student</label>
-            <label><input type="radio" name="affiliation" value="Alumni" /> Alumni</label>
-            <label><input type="radio" name="affiliation" value="Faculty" /> Faculty/Staff</label>
-            <label><input type="radio" name="affiliation" value="Visitor" /> Guest/Visitor</label>
+            <label><input type="radio" name="UP_Affiliation" value="UP Student" required /> UP Student</label>
+            <label><input type="radio" name="UP_Affiliation" value="Alumni" /> Alumni</label>
+            <label><input type="radio" name="UP_Affiliation" value="Faculty/Staff" /> Faculty/Staff</label>
+            <label><input type="radio" name="UP_Affiliation" value="Guest/Visitor" /> Guest/Visitor</label>
           </div>
         </div>
 
         <div class="form-group">
           <label for="itemSelect">Select Product *</label>
-          <select id="itemSelect" required>
+          <select id="itemSelect" name="Selected_Product" required>
             <option value="">-- Choose an item --</option>
             <option value="Handwoven UP Sablay">Handwoven UP Sablay (₱2,250)</option>
             <option value="UP Bomber Jacket">UP Bomber Jacket (₱1,500)</option>
@@ -149,25 +150,25 @@
 
         <div class="form-group">
           <label for="qty">Quantity *</label>
-          <input type="number" id="qty" min="1" max="500" value="1" required />
+          <input type="number" id="qty" name="Quantity" min="1" max="500" value="1" required />
         </div>
 
         <div class="form-group">
           <label for="pickupDate">Preferred Pickup / Delivery Date</label>
-          <input type="date" id="pickupDate" />
+          <input type="date" id="pickupDate" name="Preferred_Date" />
         </div>
 
         <div class="form-group">
           <label for="notes">Size / Custom Embroidery Notes</label>
-          <textarea id="notes" rows="3" placeholder="e.g. Size Large, or custom org name for bulk order..."></textarea>
+          <textarea id="notes" name="Size_and_Notes" rows="3" placeholder="e.g. Size Large, or custom org name for bulk order..."></textarea>
         </div>
 
         <button type="submit" class="btn btn-maroon">Submit Reservation Inquiry</button>
-        <div id="orderSuccess" class="status-msg"></div>
       </form>
 
       <!-- Form 2: Quick Stock Checker -->
       <form action="https://formspree.io/f/mnpvgndp" method="POST">
+        <input type="hidden" name="_subject" value="Quick Stock & Size Check - Maroons Boutique" />
         <h3 class="form-heading">2. Quick Stock & Size Checker</h3>
         <p class="form-subtext">
           Visiting campus soon? Send a quick check to confirm if your size is available at our UP Diliman stall.
@@ -175,24 +176,23 @@
 
         <div class="form-group">
           <label for="stockItem">Item & Size Needed *</label>
-          <input type="text" id="stockItem" placeholder="e.g. UP Bomber Jacket - Medium" required />
+          <input type="text" id="stockItem" name="Item_and_Size" placeholder="e.g. UP Bomber Jacket - Medium" required />
         </div>
 
         <div class="form-group">
           <label for="stockPhone">Your Contact Number *</label>
-          <input type="tel" id="stockPhone" placeholder="0917 000 0000" required />
+          <input type="tel" id="stockPhone" name="Contact_Number" placeholder="0917 000 0000" required />
         </div>
 
         <div class="form-group">
           <label>Fulfillment Method *</label>
           <div class="radio-group">
-            <label><input type="radio" name="method" value="In-Store Pickup" checked /> In-Store Pickup (UPD)</label>
-            <label><input type="radio" name="method" value="Same-Day Delivery" /> Metro Manila Delivery</label>
+            <label><input type="radio" name="Fulfillment_Method" value="In-Store Pickup (UPD)" checked /> In-Store Pickup (UPD)</label>
+            <label><input type="radio" name="Fulfillment_Method" value="Metro Manila Delivery" /> Metro Manila Delivery</label>
           </div>
         </div>
 
         <button type="submit" class="btn btn-maroon">Check Availability</button>
-        <div id="stockSuccess" class="status-msg"></div>
       </form>
     </div>
   </section>
@@ -232,24 +232,6 @@
 
     function selectItem(itemName) {
       document.getElementById('itemSelect').value = itemName;
-    }
-
-    function handleOrderSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('custName').value;
-      const item = document.getElementById('itemSelect').value;
-      const qty = document.getElementById('qty').value;
-      const msg = document.getElementById('orderSuccess');
-      msg.style.display = 'block';
-      msg.textContent = `Salamat, ${name}! Your reservation inquiry for ${qty}x ${item} has been recorded. We will contact you shortly to confirm stock.`;
-    }
-
-    function handleStockCheck(e) {
-      e.preventDefault();
-      const stockItem = document.getElementById('stockItem').value;
-      const msg = document.getElementById('stockSuccess');
-      msg.style.display = 'block';
-      msg.textContent = `Thank you! Your availability request for ${stockItem} has been recorded. We will contact you shortly to confirm stock.`;
     }
   </script>
 </body>
